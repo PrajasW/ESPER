@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esper-india"
+version = "0.1.0"
+description = "Fusion of Indian stock OHLCV and news into a daily labeled training table."
+authors = [ { name="Your Name" } ]
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+  "pandas>=2.2.0",
+  "numpy>=1.26.0",
+  "pyyaml>=6.0.1",
+  "pytz>=2024.1",
+  "kaggle>=1.6.0"
+]
+
+[project.scripts]
+esper-india = "esper_india.cli:main"

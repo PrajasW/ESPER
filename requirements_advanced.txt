@@ -1,0 +1,51 @@
+# Advanced Requirements for Transformer-based Stock Prediction
+# Core ML and Data Processing
+pandas>=1.5.0
+numpy>=1.21.0
+scikit-learn>=1.2.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+
+# Basic NLP
+nltk>=3.7
+vaderSentiment>=3.3.2
+textstat>=0.7.0
+
+# Finance Data
+yfinance>=0.1.87
+requests>=2.25.0
+
+# Visualization  
+wordcloud>=1.9.0
+plotly>=5.0.0
+
+# Advanced Deep Learning and Transformers
+torch>=1.13.0
+torchvision>=0.14.0
+torchaudio>=0.13.0
+transformers>=4.21.0
+tokenizers>=0.13.0
+datasets>=2.5.0
+accelerate>=0.12.0
+
+# Progress and utilities
+tqdm>=4.64.0
+joblib>=1.1.0
+
+# Financial NLP Models (will be downloaded automatically)
+# ProsusAI/finbert
+# yiyanghkust/finbert-tone  
+# cardiffnlp/twitter-roberta-base-sentiment-latest
+
+# Optional but recommended for GPU acceleration
+# Install CUDA version if you have NVIDIA GPU:
+# torch>=1.13.0+cu117 --extra-index-url https://download.pytorch.org/whl/cu117
+
+# Additional ML libraries
+xgboost>=1.7.0
+lightgbm>=3.3.0
+catboost>=1.1.0
+
+# Model optimization
+optuna>=3.0.0
+hyperopt>=0.2.7

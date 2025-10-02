@@ -102,7 +102,7 @@ stock_symbols = {
 
 ---
 
-## 💾 **Question 4: Where are intermediate datasets saved for verification?**
+##  **Question 4: Where are intermediate datasets saved for verification?**
 
 ### Complete Dataset Verification System:
 

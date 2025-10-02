@@ -122,7 +122,7 @@
 - **📋 Tables**: Sortable columns, pagination
 - **🔍 Filters**: Real-time filtering and aggregation
 
-### **💾 Data Verification:**
+### ** Data Verification:**
 - **Every page** shows **real data** from your intermediate datasets
 - **Cross-check** any result by viewing **📋 Data Statistics**
 - **Verify integration** in **🔗 Integration Analysis**

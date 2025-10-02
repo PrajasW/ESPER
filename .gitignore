@@ -1,0 +1,69 @@
+# .gitignore for Financial NLP Project
+# Ignore large files and directories
+
+# Keep backup directory excluded
+backup/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environment
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Large data files and datasets
+*.csv
+intermediate_datasets/
+data/*.csv
+
+# Except for small example files you might want to keep
+!example_data.csv
+!sample_*.csv
+
+# Model files and directories
+models/
+*/models/
+*.model
+*.pt
+*.bin
+*.h5
+
+# Transformer model directories
+*/finbert*/
+*/roberta*/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+.ipynb_checkpoints/*
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+
+# Logs and outputs
+*.log
+logs/
+dashboard/logs/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Kaggle API credentials
+kaggle.json
+
+# Streamlit cached files
+.streamlit/
+
+# Temporary files
+tmp/
+temp/

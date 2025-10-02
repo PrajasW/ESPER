@@ -56,10 +56,10 @@ class RealTimeStockPredictor:
             from sklearn.ensemble import RandomForestClassifier
             self.model = RandomForestClassifier(n_estimators=100, random_state=42)
             
-            st.success("✅ Model components loaded successfully!")
+            st.success("Model components loaded successfully!")
             
         except Exception as e:
-            st.error(f"❌ Error loading model: {e}")
+            st.error(f"Error loading model: {e}")
             st.warning("Using fallback dummy model for demonstration")
     
     def get_stock_symbols(self):
@@ -110,7 +110,7 @@ class RealTimeStockPredictor:
                 news_articles = self._get_demo_news(company_name)
                 
         except Exception as e:
-            st.warning(f"⚠️ News fetch error: {e}")
+            st.warning(f"News fetch error: {e}")
             news_articles = self._get_demo_news(company_name)
         
         return news_articles[:10]  # Limit to recent 10 articles
@@ -239,7 +239,7 @@ class RealTimeStockPredictor:
             return data
         
         except Exception as e:
-            st.error(f"❌ Error fetching stock data: {e}")
+            st.error(f"Error fetching stock data: {e}")
             return pd.DataFrame()
     
     def analyze_sentiment(self, news_articles):
@@ -351,7 +351,7 @@ class RealTimeStockPredictor:
             return feature_vector, features
             
         except Exception as e:
-            st.error(f"❌ Feature creation error: {e}")
+            st.error(f"Feature creation error: {e}")
             return None, {}
     
     def make_prediction(self, feature_vector):
@@ -398,15 +398,15 @@ class RealTimeStockPredictor:
             }
             
         except Exception as e:
-            st.error(f"❌ Prediction error: {e}")
+            st.error(f"Prediction error: {e}")
             return None
 
 def main():
     """Main Streamlit app for real-time inference"""
     
     st.set_page_config(
-        page_title="🎯 Real-Time Stock Predictor",
-        page_icon="📈",
+        page_title="Real-Time Stock Predictor",
+        page_icon="",
         layout="wide",
         initial_sidebar_state="expanded"
     )
@@ -414,7 +414,7 @@ def main():
     # Header
     st.markdown("""
     <h1 style='text-align: center; color: #1f77b4;'>
-    🎯 Real-Time Stock Prediction System
+    Real-Time Stock Prediction System
     </h1>
     <p style='text-align: center; font-size: 18px;'>
     Select a stock → Get live news → Make predictions
@@ -436,7 +436,7 @@ def main():
     # Stock selection
     stock_symbols = predictor.get_stock_symbols()
     selected_company = st.sidebar.selectbox(
-        "📈 Select Stock",
+        "Select Stock",
         options=list(stock_symbols.keys()),
         help="Choose a stock to analyze"
     )
@@ -445,7 +445,7 @@ def main():
     
     # Parameters
     news_days = st.sidebar.slider(
-        "📅 News Lookback (days)",
+        "News Lookback (days)",
         min_value=1,
         max_value=14,
         value=7,
@@ -454,14 +454,14 @@ def main():
     
     # Analysis button
     analyze_button = st.sidebar.button(
-        "🚀 Analyze Stock",
+        "Analyze Stock",
         type="primary",
         help="Fetch data and make prediction"
     )
     
     # Main content
     if analyze_button:
-        st.markdown(f"## 📊 Analysis for {selected_company} ({selected_symbol})")
+        st.markdown(f"## Analysis for {selected_company} ({selected_symbol})")
         
         # Create progress bar
         progress_bar = st.progress(0)
@@ -469,23 +469,23 @@ def main():
         
         try:
             # Step 1: Fetch stock data
-            status_text.text("📈 Fetching current stock data...")
+            status_text.text("Fetching current stock data...")
             progress_bar.progress(20)
             
             stock_data = predictor.get_current_stock_data(selected_symbol)
             
             if stock_data.empty:
-                st.error("❌ Could not fetch stock data. Please try another symbol.")
+                st.error("Could not fetch stock data. Please try another symbol.")
                 return
             
             # Step 2: Fetch news
-            status_text.text("📰 Fetching recent news...")
+            status_text.text("Fetching recent news...")
             progress_bar.progress(40)
             
             news_articles = predictor.fetch_real_time_news(selected_company, news_days)
             
             # Step 3: Analyze sentiment
-            status_text.text("😊 Analyzing news sentiment...")
+            status_text.text("Analyzing news sentiment...")
             progress_bar.progress(60)
             
             sentiment_data = predictor.analyze_sentiment(news_articles)
@@ -499,7 +499,7 @@ def main():
             )
             
             # Step 5: Make prediction
-            status_text.text("🎯 Making prediction...")
+            status_text.text("Making prediction...")
             progress_bar.progress(100)
             
             prediction_result = predictor.make_prediction(feature_vector)
@@ -510,7 +510,7 @@ def main():
             
                 # Display results
             if prediction_result:
-                st.markdown("### 🎯 Prediction Results")
+                st.markdown("### Prediction Results")
                 
                 col1, col2, col3, col4 = st.columns(4)
                 
@@ -530,22 +530,22 @@ def main():
                     )
                 
                 with col3:
-                    sentiment_emoji = "😊" if sentiment_data['compound'] > 0 else "😟" if sentiment_data['compound'] < 0 else "😐"
+                    sentiment_text = "Positive" if sentiment_data['compound'] > 0 else "Negative" if sentiment_data['compound'] < 0 else "Neutral"
                     st.metric(
                         "News Sentiment",
-                        f"{sentiment_emoji} {sentiment_data['compound']:.2f}",
+                        f"{sentiment_text} {sentiment_data['compound']:.2f}",
                         delta="FinBERT score"
                     )
                 
                 with col4:
                     st.metric(
                         "News Articles",
-                        f"📰 {len(news_articles)}",
+                        f"News Articles: {len(news_articles)}",
                         delta=f"Last {news_days} days"
                     )
                 
                 # Show current datetime and analysis period
-                st.markdown("### 📅 Analysis Timeline")
+                st.markdown("### Analysis Timeline")
                 current_time = datetime.now()
                 analysis_start = current_time - timedelta(days=news_days)
                 
@@ -557,21 +557,21 @@ def main():
                 with col3:
                     latest_stock_date = stock_data.index[-1].strftime('%Y-%m-%d') if not stock_data.empty else "N/A"
                     st.info(f"**Latest Stock Data**: {latest_stock_date}")                # Detailed breakdown
-                st.markdown("### 📊 Analysis Breakdown")
+                st.markdown("### Analysis Breakdown")
                 
                 col1, col2 = st.columns(2)
                 
                 with col1:
-                    st.markdown("#### 📈 Current Stock Data")
+                    st.markdown("#### Current Stock Data")
                     if not stock_data.empty:
                         latest_data = stock_data.iloc[-1]
                         latest_date = stock_data.index[-1]
                         
                         # Current stock metrics
-                        st.write(f"**📅 Data Date**: {latest_date.strftime('%Y-%m-%d')}")
+                        st.write(f"**Data Date**: {latest_date.strftime('%Y-%m-%d')}")
                         st.write(f"**💰 Current Price**: ₹{latest_data['Close']:.2f}")
-                        st.write(f"**📊 Day Change**: ₹{latest_data.get('Price_Change', 0):.2f}")
-                        st.write(f"**📈 Day High**: ₹{latest_data['High']:.2f}")
+                        st.write(f"**Day Change**: ₹{latest_data.get('Price_Change', 0):.2f}")
+                        st.write(f"**Day High**: ₹{latest_data['High']:.2f}")
                         st.write(f"**📉 Day Low**: ₹{latest_data['Low']:.2f}")
                         st.write(f"**📦 Volume**: {latest_data['Volume']:,}")
                         st.write(f"**⚡ Volatility**: {latest_data.get('Volatility', 0):.4f}")
@@ -583,16 +583,16 @@ def main():
                             st.write(f"**{returns_color} Returns**: {returns_pct:.2f}%")
                         
                         # Price chart with better formatting
-                        st.markdown("**📊 5-Day Price Movement**")
+                        st.markdown("**5-Day Price Movement**")
                         chart_data = stock_data[['Close']].copy()
                         chart_data.columns = ['Price (₹)']
                         st.line_chart(chart_data)
                 
                 with col2:
-                    st.markdown("#### 📰 Recent News Analysis")
+                    st.markdown("#### Recent News Analysis")
                     
                     # Sentiment breakdown with better visualization
-                    st.write("**😊 Sentiment Breakdown**:")
+                    st.write("**Sentiment Breakdown**:")
                     sentiment_df = pd.DataFrame({
                         'Sentiment': ['Positive', 'Neutral', 'Negative'],
                         'Score': [sentiment_data['positive'], sentiment_data['neutral'], sentiment_data['negative']]
@@ -600,22 +600,22 @@ def main():
                     st.bar_chart(sentiment_df.set_index('Sentiment'))
                     
                     # Numerical sentiment scores
-                    st.write(f"• 😊 Positive: {sentiment_data['positive']:.3f}")
+                    st.write(f"• Positive: {sentiment_data['positive']:.3f}")
                     st.write(f"• 😐 Neutral: {sentiment_data['neutral']:.3f}")
                     st.write(f"• 😟 Negative: {sentiment_data['negative']:.3f}")
-                    st.write(f"• 🎯 **Compound**: {sentiment_data['compound']:.3f}")
+                    st.write(f"• **Compound**: {sentiment_data['compound']:.3f}")
                 
                 # Detailed news articles section
                 if news_articles:
-                    st.markdown("### 📰 Fetched News Articles")
+                    st.markdown("### Fetched News Articles")
                     
                     for i, article in enumerate(news_articles):
-                        with st.expander(f"📰 Article {i+1}: {article['title'][:80]}..."):
+                        with st.expander(f"Article {i+1}: {article['title'][:80]}..."):
                             
                             # Article metadata
                             col1, col2, col3 = st.columns(3)
                             with col1:
-                                st.write(f"**📅 Published**: {article['publishedAt']}")
+                                st.write(f"**Published**: {article['publishedAt']}")
                             with col2:
                                 st.write(f"**📡 Source**: {article['source']}")
                             with col3:
@@ -627,13 +627,13 @@ def main():
                                         pos_score = next((x['score'] for x in individual_sentiment if x['label'] == 'POSITIVE'), 0)
                                         neg_score = next((x['score'] for x in individual_sentiment if x['label'] == 'NEGATIVE'), 0)
                                         compound_score = pos_score - neg_score
-                                        sentiment_emoji = "😊" if compound_score > 0.1 else "😟" if compound_score < -0.1 else "😐"
-                                        st.write(f"**😊 Sentiment**: {sentiment_emoji} {compound_score:.3f}")
+                                        sentiment_text = "Positive" if compound_score > 0.1 else "Negative" if compound_score < -0.1 else "Neutral"
+                                        st.write(f"**Sentiment**: {sentiment_text} {compound_score:.3f}")
                                 except:
-                                    st.write("**😊 Sentiment**: 😐 Neutral")
+                                    st.write("**Sentiment**: Neutral")
                             
                             # Full article content
-                            st.markdown(f"**📰 Title**: {article['title']}")
+                            st.markdown(f"**Title**: {article['title']}")
                             
                             if article.get('description'):
                                 st.markdown(f"**📝 Description**: {article['description']}")
@@ -650,7 +650,7 @@ def main():
                     feature_cols = st.columns(2)
                     
                     with feature_cols[0]:
-                        st.markdown("**📊 Stock Features**")
+                        st.markdown("**Stock Features**")
                         stock_features = {k: v for k, v in feature_dict.items() if k.startswith('stock_')}
                         for key, value in stock_features.items():
                             display_key = key.replace('stock_', '').replace('_', ' ').title()
@@ -660,7 +660,7 @@ def main():
                                 st.write(f"• **{display_key}**: {value:,}")
                     
                     with feature_cols[1]:
-                        st.markdown("**😊 Sentiment Features**")
+                        st.markdown("**Sentiment Features**")
                         sentiment_features = {k: v for k, v in feature_dict.items() if k.startswith('sentiment_') or k.startswith('news_')}
                         for key, value in sentiment_features.items():
                             display_key = key.replace('sentiment_', '').replace('news_', '').replace('_', ' ').title()
@@ -670,20 +670,20 @@ def main():
                                 st.write(f"• **{display_key}**: {value}")
                 
                 # Prediction confidence breakdown
-                st.markdown("### 🎯 Prediction Confidence Analysis")
+                st.markdown("### Prediction Confidence Analysis")
                 
                 col1, col2, col3 = st.columns(3)
                 
                 with col1:
                     st.metric(
-                        "📊 Sentiment Impact",
+                        "Sentiment Impact",
                         f"{prediction_result.get('sentiment_impact', 0):.3f}",
                         help="How much sentiment influenced the prediction"
                     )
                 
                 with col2:
                     st.metric(
-                        "📈 Technical Impact", 
+                        "Technical Impact", 
                         f"{prediction_result.get('technical_impact', 0):.3f}",
                         help="How much technical indicators influenced the prediction"
                     )
@@ -692,35 +692,35 @@ def main():
                     confidence_level = "High" if prediction_result['confidence'] > 0.7 else "Medium" if prediction_result['confidence'] > 0.4 else "Low"
                     confidence_color = "🟢" if confidence_level == "High" else "🟡" if confidence_level == "Medium" else "🔴"
                     st.metric(
-                        "🎯 Confidence Level",
+                        "Confidence Level",
                         f"{confidence_color} {confidence_level}",
                         delta=f"{prediction_result['confidence']:.1%}"
                     )
             
             else:
-                st.error("❌ Could not generate prediction. Please check the data.")
+                st.error("Could not generate prediction. Please check the data.")
         
         except Exception as e:
-            st.error(f"❌ Analysis error: {e}")
+            st.error(f"Analysis error: {e}")
             st.warning("This is a demonstration system. For production use, ensure proper API keys and model training.")
     
     else:
         # Show instructions when not analyzing
         st.markdown("""
-        ## 🚀 How to Use This System
+        ## How to Use This System
         
-        ### 🎯 **What This Does**:
+        ### **What This Does**:
         1. **Select a Stock** - Choose from 13+ Indian stocks
         2. **Fetch Live Data** - Gets real-time news and stock prices  
         3. **Analyze Sentiment** - Uses FinBERT for financial sentiment
         4. **Make Predictions** - Predicts next-day stock movement
         
-        ### 📊 **Data Sources**:
+        ### **Data Sources**:
         - **Stock Data**: Yahoo Finance (real-time OHLCV)
         - **News**: Multiple APIs (NewsAPI, Yahoo Finance, demo data)
         - **Sentiment**: FinBERT (finance-specific transformer)
         
-        ### ⚙️ **Setup for Production**:
+        ### **Setup for Production**:
         1. **Get API Keys**:
            - NewsAPI.org (100 free requests/day)
            - Alpha Vantage (5 calls/minute free)
@@ -739,7 +739,7 @@ def main():
         """)
         
         # Show demo data preview
-        st.markdown("### 📊 Available Stocks")
+        st.markdown("### Available Stocks")
         
         stocks_df = pd.DataFrame([
             {"Company": name, "Symbol": symbol, "Sector": "Various"}

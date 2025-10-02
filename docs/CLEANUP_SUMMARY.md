@@ -61,7 +61,7 @@
 - 📊 Integrates 13 stocks with OHLCV data
 - 🤖 Advanced transformers (FinBERT + RoBERTa)
 - 🎯 94.6% accuracy with ensemble models
-- 💾 Saves all intermediate steps for verification
+-  Saves all intermediate steps for verification
 
 ### **📊 Complete Verification System:**
 - ✅ **9 intermediate datasets** (102MB total)

@@ -27,7 +27,7 @@ warnings.filterwarnings('ignore')
 # Page configuration
 st.set_page_config(
     page_title="Financial NLP Data Explorer",
-    page_icon="📊",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -112,7 +112,7 @@ def main():
     """Main dashboard application"""
     
     # Header
-    st.markdown('<h1 class="main-header">📊 Financial NLP Data Explorer</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="main-header"> Financial NLP Data Explorer</h1>', unsafe_allow_html=True)
     st.markdown("---")
     
     # Load data
@@ -124,37 +124,37 @@ def main():
         return
     
     # Sidebar navigation
-    st.sidebar.title("🔍 Navigation")
+    st.sidebar.title(" Navigation")
     page = st.sidebar.selectbox(
         "Choose a page:",
         [
-            "📊 Overview Dashboard",
-            "📰 News Explorer", 
-            "📈 Stock Data Viewer",
-            "🔗 Integration Analysis",
-            "🎯 Model Performance",
-            "📋 Data Statistics"
+            " Overview Dashboard",
+            " News Explorer", 
+            " Stock Data Viewer",
+            " Integration Analysis",
+            " Model Performance",
+            " Data Statistics"
         ]
     )
     
     # Main content based on selection
-    if page == "📊 Overview Dashboard":
+    if page == " Overview Dashboard":
         show_overview_dashboard(data)
-    elif page == "📰 News Explorer":
+    elif page == " News Explorer":
         show_news_explorer(data)
-    elif page == "📈 Stock Data Viewer":
+    elif page == " Stock Data Viewer":
         show_stock_data_viewer(data)
-    elif page == "🔗 Integration Analysis":
+    elif page == " Integration Analysis":
         show_integration_analysis(data)
-    elif page == "🎯 Model Performance":
+    elif page == " Model Performance":
         show_model_performance(data)
-    elif page == "📋 Data Statistics":
+    elif page == " Data Statistics":
         show_data_statistics(data)
 
 def show_overview_dashboard(data):
     """Main overview dashboard"""
     
-    st.header("📊 Project Overview")
+    st.header(" Project Overview")
     
     # Key metrics
     col1, col2, col3, col4 = st.columns(4)
@@ -192,7 +192,7 @@ def show_overview_dashboard(data):
     col1, col2 = st.columns(2)
     
     with col1:
-        st.subheader("📅 Data Timeline")
+        st.subheader(" Data Timeline")
         
         # Timeline chart
         daily_news = data['integrated'].groupby('Date').size().reset_index(name='News_Count')
@@ -208,7 +208,7 @@ def show_overview_dashboard(data):
         st.plotly_chart(fig, use_container_width=True)
     
     with col2:
-        st.subheader("🏢 Stock Distribution")
+        st.subheader(" Stock Distribution")
         
         # Stock distribution pie chart
         stock_dist = data['integrated']['Primary_Stock'].value_counts().head(8)
@@ -222,7 +222,7 @@ def show_overview_dashboard(data):
         st.plotly_chart(fig, use_container_width=True)
     
     # Recent news preview
-    st.subheader("📰 Recent News Sample")
+    st.subheader(" Recent News Sample")
     recent_news = data['integrated'].nlargest(5, 'Date')[
         ['Date', 'Title', 'Primary_Stock', 'finbert_compound', 'stock_Close', 'stock_Next_Day_Up']
     ]
@@ -236,7 +236,7 @@ def show_overview_dashboard(data):
             <p><strong>Date:</strong> {news['Date'].strftime('%Y-%m-%d')} | 
                <strong>Stock:</strong> {news['Primary_Stock']} | 
                <strong>Price:</strong> ₹{news['stock_Close']:.2f} | 
-               <strong>Next Day:</strong> {'📈 UP' if news['stock_Next_Day_Up'] == 1 else '📉 DOWN'} |
+               <strong>Next Day:</strong> {' UP' if news['stock_Next_Day_Up'] == 1 else ' DOWN'} |
                <strong>Sentiment:</strong> {news['finbert_compound']:.3f}</p>
         </div>
         """, unsafe_allow_html=True)
@@ -244,7 +244,7 @@ def show_overview_dashboard(data):
 def show_news_explorer(data):
     """Detailed news exploration interface"""
     
-    st.header("📰 News Explorer")
+    st.header(" News Explorer")
     
     # Filters
     col1, col2, col3 = st.columns(3)
@@ -304,7 +304,7 @@ def show_news_explorer(data):
         ]
     
     # Display results
-    st.subheader(f"📊 Found {len(filtered_data):,} articles")
+    st.subheader(f" Found {len(filtered_data):,} articles")
     
     if len(filtered_data) == 0:
         st.warning("No articles match the selected filters.")
@@ -388,19 +388,19 @@ def show_news_explorer(data):
         sentiment_score = news['finbert_compound']
         if sentiment_score > 0.1:
             sentiment_class = "positive"
-            sentiment_emoji = "😊"
+            sentiment_emoji = ""
             sentiment_text = "Positive"
         elif sentiment_score < -0.1:
             sentiment_class = "negative"
-            sentiment_emoji = "😟"
+            sentiment_emoji = ""
             sentiment_text = "Negative"
         else:
             sentiment_class = "neutral"
-            sentiment_emoji = "😐"
+            sentiment_emoji = ""
             sentiment_text = "Neutral"
         
         # Price change indicator
-        next_day_indicator = "📈 UP" if news['stock_Next_Day_Up'] == 1 else "📉 DOWN"
+        next_day_indicator = " UP" if news['stock_Next_Day_Up'] == 1 else " DOWN"
         
         # Create expandable news card
         with st.expander(f"{sentiment_emoji} {news['Title'][:100]}... | {news['Primary_Stock']} | {news['Date'].strftime('%Y-%m-%d')}"):
@@ -432,7 +432,7 @@ def show_news_explorer(data):
 def show_stock_data_viewer(data):
     """Stock OHLCV data visualization"""
     
-    st.header("📈 Stock Data Viewer")
+    st.header(" Stock Data Viewer")
     
     # Stock selection
     selected_stock = st.selectbox(
@@ -574,7 +574,7 @@ def show_stock_data_viewer(data):
     
     # Technical analysis summary
     if 'RSI' in stock_data.columns:
-        st.subheader("📊 Technical Analysis Summary")
+        st.subheader(" Technical Analysis Summary")
         
         latest_data = stock_data.iloc[-1]
         
@@ -629,7 +629,7 @@ def show_stock_data_viewer(data):
                 st.markdown(f"- Signal: {vol_signal}")
     
     # Recent data table
-    st.subheader("📋 Recent Trading Data")
+    st.subheader(" Recent Trading Data")
     display_columns = ['Date', 'Open', 'High', 'Low', 'Close', 'Volume']
     if 'Daily_Return' in stock_data.columns:
         display_columns.append('Daily_Return')
@@ -645,10 +645,10 @@ def show_stock_data_viewer(data):
 def show_integration_analysis(data):
     """News-Stock integration analysis"""
     
-    st.header("🔗 Integration Analysis")
+    st.header(" Integration Analysis")
     
     # Integration summary
-    st.subheader("📊 Integration Summary")
+    st.subheader(" Integration Summary")
     
     col1, col2, col3 = st.columns(3)
     
@@ -676,7 +676,7 @@ def show_integration_analysis(data):
         )
     
     # Date matching accuracy
-    st.subheader("📅 Date Matching Accuracy")
+    st.subheader(" Date Matching Accuracy")
     
     date_diff_dist = data['integrated']['date_diff_days'].value_counts().sort_index()
     
@@ -693,7 +693,7 @@ def show_integration_analysis(data):
     col1, col2 = st.columns(2)
     
     with col1:
-        st.subheader("🏢 News Articles by Stock")
+        st.subheader(" News Articles by Stock")
         
         stock_counts = data['integrated']['Primary_Stock'].value_counts().head(10)
         
@@ -707,7 +707,7 @@ def show_integration_analysis(data):
         st.plotly_chart(fig, use_container_width=True)
     
     with col2:
-        st.subheader("📈 Next Day Performance")
+        st.subheader(" Next Day Performance")
         
         next_day_performance = data['integrated'].groupby('Primary_Stock')['stock_Next_Day_Up'].agg(['count', 'mean']).reset_index()
         next_day_performance.columns = ['Stock', 'Total_Articles', 'Up_Probability']
@@ -726,7 +726,7 @@ def show_integration_analysis(data):
         st.plotly_chart(fig, use_container_width=True)
     
     # Sentiment vs Stock Performance
-    st.subheader("😊 Sentiment vs Stock Performance")
+    st.subheader(" Sentiment vs Stock Performance")
     
     # Calculate correlation
     sentiment_performance = data['integrated'].groupby(pd.cut(data['integrated']['finbert_compound'], bins=10))['stock_Next_Day_Up'].mean()
@@ -741,7 +741,7 @@ def show_integration_analysis(data):
     st.plotly_chart(fig, use_container_width=True)
     
     # Sample integration records
-    st.subheader("🔍 Sample Integration Records")
+    st.subheader(" Sample Integration Records")
     
     sample_data = data['integrated'][
         ['Date', 'Title', 'Primary_Stock', 'matched_stock_date', 'date_diff_days', 
@@ -753,10 +753,10 @@ def show_integration_analysis(data):
 def show_model_performance(data):
     """Model performance analysis"""
     
-    st.header("🎯 Model Performance Analysis")
+    st.header(" Model Performance Analysis")
     
     # Model results overview
-    st.subheader("📊 Model Results Overview")
+    st.subheader(" Model Results Overview")
     
     model_results = data['model_results']
     
@@ -831,7 +831,7 @@ def show_model_performance(data):
     st.plotly_chart(fig, use_container_width=True)
     
     # Model details table
-    st.subheader("📋 Detailed Model Results")
+    st.subheader(" Detailed Model Results")
     
     # Format the results for display
     display_results = model_results.copy()
@@ -843,38 +843,38 @@ def show_model_performance(data):
     st.dataframe(display_results, use_container_width=True)
     
     # Performance insights
-    st.subheader("💡 Performance Insights")
+    st.subheader(" Performance Insights")
     
     col1, col2 = st.columns(2)
     
     with col1:
-        st.markdown("**🎯 Key Achievements:**")
+        st.markdown("** Key Achievements:**")
         st.markdown(f"- Best accuracy: {best_model['Accuracy']:.1%}")
         st.markdown(f"- Consistent performance: {best_model['CV_Mean']:.1%} ± {best_model['CV_Std']:.1%}")
         st.markdown(f"- Training samples: {best_model['Training_Samples']:,}")
         st.markdown(f"- Test samples: {best_model['Test_Samples']:,}")
     
     with col2:
-        st.markdown("**📈 Business Impact:**")
+        st.markdown("** Business Impact:**")
         if best_model['Accuracy'] > 0.9:
-            st.markdown("- 🎯 **EXCELLENT**: Ready for production trading")
+            st.markdown("-  **EXCELLENT**: Ready for production trading")
             st.markdown("- 💰 High profit potential with proper risk management")
             st.markdown("- 🔄 Suitable for automated trading systems")
         elif best_model['Accuracy'] > 0.8:
             st.markdown("- 🟢 **VERY GOOD**: Strong predictive performance")
-            st.markdown("- 📊 Suitable for decision support systems")
+            st.markdown("-  Suitable for decision support systems")
             st.markdown("- ⚡ Good for short-term trading strategies")
         else:
             st.markdown("- 🟡 **GOOD**: Meaningful improvement over random")
-            st.markdown("- 📈 Can be enhanced with more data/features")
+            st.markdown("-  Can be enhanced with more data/features")
 
 def show_data_statistics(data):
     """Comprehensive data statistics"""
     
-    st.header("📋 Data Statistics")
+    st.header(" Data Statistics")
     
     # Dataset overview
-    st.subheader("📊 Dataset Overview")
+    st.subheader(" Dataset Overview")
     
     datasets = [
         ('Original News', data['news'], "Original financial news articles"),
@@ -921,12 +921,12 @@ def show_data_statistics(data):
                 st.dataframe(col_info, use_container_width=True)
     
     # Data quality metrics
-    st.subheader("✅ Data Quality Metrics")
+    st.subheader(" Data Quality Metrics")
     
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.markdown("**📰 News Data Quality:**")
+        st.markdown("** News Data Quality:**")
         news_quality = []
         news_quality.append(f"- Complete articles: {len(data['news'])}")
         news_quality.append(f"- With content: {data['news']['Content'].notna().sum()}")
@@ -937,7 +937,7 @@ def show_data_statistics(data):
             st.markdown(item)
     
     with col2:
-        st.markdown("**📈 Stock Data Quality:**")
+        st.markdown("** Stock Data Quality:**")
         stock_quality = []
         stock_quality.append(f"- Unique stocks: {data['ohlcv']['Symbol'].nunique()}")
         stock_quality.append(f"- Trading records: {len(data['ohlcv'])}")
@@ -948,7 +948,7 @@ def show_data_statistics(data):
             st.markdown(item)
     
     with col3:
-        st.markdown("**🔗 Integration Quality:**")
+        st.markdown("** Integration Quality:**")
         integration_quality = []
         integration_quality.append(f"- Successfully matched: {len(data['integrated'])}")
         integration_quality.append(f"- Success rate: 100%")
@@ -988,7 +988,7 @@ def show_data_statistics(data):
         
         with col2:
             # Feature statistics
-            st.markdown("**📊 Feature Statistics:**")
+            st.markdown("** Feature Statistics:**")
             st.markdown(f"- Total features: {len(features_df.columns) - 1}")  # -1 for target
             st.markdown(f"- Sentiment features: {len(feature_categories['Sentiment'])}")
             st.markdown(f"- Semantic features: {len(feature_categories['Semantic'])}")

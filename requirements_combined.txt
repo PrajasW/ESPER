@@ -1,0 +1,11 @@
+# Combined requirements file
+# Run this to install all dependencies at once:
+# pip install -r requirements_combined.txt
+
+# Core requirements
+-r core/requirements.txt
+-r core/requirements_advanced.txt
+-r core/requirements_inference.txt
+
+# Dashboard requirements
+-r dashboard/requirements_dashboard.txt

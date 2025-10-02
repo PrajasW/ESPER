@@ -1,18 +1,3 @@
-#!/usr/bin/env python3
-"""
-Enhanced Financial NLP Pipeline with Multi-Stock Support
-
-This enhanced pipeline addresses:
-1. Uses FULL dataset (no sampling)
-2. Multi-stock OHLCV data integration
-3. Intelligent stock-news matching using NER and keywords
-4. Saves all intermediate datasets for verification
-5. Comprehensive stock symbol detection and mapping
-
-Author: ANLP Final Project - Enhanced Version
-Date: September 2025
-"""
-
 import pandas as pd
 import numpy as np
 import yfinance as yf
@@ -29,10 +14,10 @@ try:
     from transformers import RobertaTokenizer, RobertaModel
     import torch
     TRANSFORMERS_AVAILABLE = True
-    print("✅ Advanced transformers available")
+    print("Advanced transformers available")
 except ImportError:
     TRANSFORMERS_AVAILABLE = False
-    print("⚠️ Advanced transformers not available - using standard methods")
+    print("Warning: Advanced transformers not available - using standard methods")
 
 # Standard ML libraries
 from sklearn.model_selection import train_test_split, cross_val_score
@@ -47,7 +32,7 @@ from collections import Counter
 
 class EnhancedFinancialNLPPipeline:
     """
-    Enhanced financial NLP pipeline with multi-stock support and full dataset processing
+    full dataset processing
     """
     
     def __init__(self):
@@ -128,7 +113,148 @@ class EnhancedFinancialNLPPipeline:
             
             # Tech Mahindra
             'tech mahindra': 'TECHM.NS',
-            'mahindra': 'TECHM.NS'
+            'mahindra': 'TECHM.NS',
+            
+            # Adani Enterprises
+            'adani enterprises': 'ADANIENT.NS',
+            'adani': 'ADANIENT.NS',
+            
+            # Adani Ports
+            'adani ports': 'ADANIPORTS.NS',
+            'adani port': 'ADANIPORTS.NS',
+            'adani ports and special economic zone': 'ADANIPORTS.NS',
+            
+            # Apollo Hospitals
+            'apollo hospitals': 'APOLLOHOSP.NS',
+            'apollo': 'APOLLOHOSP.NS',
+            
+            # Axis Bank
+            'axis bank': 'AXISBANK.NS',
+            'axis': 'AXISBANK.NS',
+            
+            # Bajaj Auto
+            'bajaj auto': 'BAJAJ-AUTO.NS',
+            
+            # Bajaj Finserv
+            'bajaj finserv': 'BAJAJFINSV.NS',
+            
+            # BPCL (Bharat Petroleum)
+            'bpcl': 'BPCL.NS',
+            'bharat petroleum': 'BPCL.NS',
+            
+            # Britannia Industries
+            'britannia': 'BRITANNIA.NS',
+            'britannia industries': 'BRITANNIA.NS',
+            
+            # Cipla
+            'cipla': 'CIPLA.NS',
+            
+            # Coal India
+            'coal india': 'COALINDIA.NS',
+            
+            # Divis Laboratories
+            'divis': 'DIVISLAB.NS',
+            'divis laboratories': 'DIVISLAB.NS',
+            'divis labs': 'DIVISLAB.NS',
+            
+            # Dr Reddy's Laboratories
+            'dr reddy': 'DRREDDY.NS',
+            'dr reddys': 'DRREDDY.NS',
+            'dr reddys laboratories': 'DRREDDY.NS',
+            
+            # Eicher Motors
+            'eicher': 'EICHERMOT.NS',
+            'eicher motors': 'EICHERMOT.NS',
+            'royal enfield': 'EICHERMOT.NS',
+            
+            # Grasim Industries
+            'grasim': 'GRASIM.NS',
+            'grasim industries': 'GRASIM.NS',
+            
+            # HCL Technologies
+            'hcl': 'HCLTECH.NS',
+            'hcl tech': 'HCLTECH.NS',
+            'hcl technologies': 'HCLTECH.NS',
+            
+            # HDFC Life
+            'hdfc life': 'HDFCLIFE.NS',
+            
+            # Hero MotoCorp
+            'hero': 'HEROMOTOCO.NS',
+            'hero motocorp': 'HEROMOTOCO.NS',
+            
+            # Hindalco
+            'hindalco': 'HINDALCO.NS',
+            'hindalco industries': 'HINDALCO.NS',
+            
+            # IndusInd Bank
+            'indusind': 'INDUSINDBK.NS',
+            'indusind bank': 'INDUSINDBK.NS',
+            
+            # JSW Steel
+            'jsw': 'JSWSTEEL.NS',
+            'jsw steel': 'JSWSTEEL.NS',
+            
+            # Kotak Mahindra Bank
+            'kotak': 'KOTAKBANK.NS',
+            'kotak bank': 'KOTAKBANK.NS',
+            'kotak mahindra': 'KOTAKBANK.NS',
+            'kotak mahindra bank': 'KOTAKBANK.NS',
+            
+            # Mahindra & Mahindra
+            'm&m': 'M&M.NS',
+            'mahindra and mahindra': 'M&M.NS',
+            
+            # Nestle India
+            'nestle': 'NESTLEIND.NS',
+            'nestle india': 'NESTLEIND.NS',
+            
+            # NTPC
+            'ntpc': 'NTPC.NS',
+            'national thermal power corporation': 'NTPC.NS',
+            
+            # Oil and Natural Gas Corporation
+            'ongc': 'ONGC.NS',
+            'oil and natural gas': 'ONGC.NS',
+            'oil and natural gas corporation': 'ONGC.NS',
+            
+            # Power Grid Corporation
+            'powergrid': 'POWERGRID.NS',
+            'power grid': 'POWERGRID.NS',
+            'power grid corporation': 'POWERGRID.NS',
+            
+            # SBI Life Insurance
+            'sbi life': 'SBILIFE.NS',
+            
+            # Sun Pharmaceutical
+            'sun pharma': 'SUNPHARMA.NS',
+            'sun pharmaceutical': 'SUNPHARMA.NS',
+            
+            # Tata Consumer Products
+            'tata consumer': 'TATACONSUM.NS',
+            'tata consumer products': 'TATACONSUM.NS',
+            
+            # Tata Motors
+            'tata motors': 'TATAMOTORS.NS',
+            
+            # Tata Steel
+            'tata steel': 'TATASTEEL.NS',
+            
+            # Titan Company
+            'titan': 'TITAN.NS',
+            'titan company': 'TITAN.NS',
+            
+            # UltraTech Cement
+            'ultratech': 'ULTRACEMCO.NS',
+            'ultratech cement': 'ULTRACEMCO.NS',
+            
+            # UPL Limited
+            'upl': 'UPL.NS',
+            
+            # Nifty 50 Index
+            'nifty': '^NSEI',
+            'nifty 50': '^NSEI',
+            'nifty50': '^NSEI'
         }
         
         # Financial sentiment lexicon (expanded)
@@ -159,19 +285,19 @@ class EnhancedFinancialNLPPipeline:
             self.roberta_tokenizer = RobertaTokenizer.from_pretrained("roberta-base")
             self.roberta_model = RobertaModel.from_pretrained("roberta-base")
             
-            print("✅ Transformer models loaded successfully")
+            print("Transformer models loaded successfully")
         except Exception as e:
-            print(f"⚠️ Error loading transformers: {e}")
+            print(f"Error loading transformers: {e}")
             global TRANSFORMERS_AVAILABLE
             TRANSFORMERS_AVAILABLE = False
     
     def load_news_data(self, filepath):
         """Load and preprocess financial news data - FULL DATASET"""
-        print("📰 Loading financial news data (FULL DATASET)...")
+        print("Loading financial news data (FULL DATASET)...")
         
         try:
             self.news_data = pd.read_csv(filepath)
-            print(f"✅ Loaded {len(self.news_data)} news articles (NO SAMPLING)")
+            print(f"Loaded {len(self.news_data)} news articles (NO SAMPLING)")
             
             # Data preprocessing
             self.news_data['Date'] = pd.to_datetime(self.news_data['Date'])
@@ -179,22 +305,22 @@ class EnhancedFinancialNLPPipeline:
             self.news_data['Title'] = self.news_data['Title'].fillna('')
             self.news_data['Combined_Text'] = self.news_data['Title'] + ' ' + self.news_data['Content']
             
-            print(f"📅 Date range: {self.news_data['Date'].min()} to {self.news_data['Date'].max()}")
+            print(f"Date range: {self.news_data['Date'].min()} to {self.news_data['Date'].max()}")
             
             # Save intermediate dataset
-            print("💾 Saving preprocessed news data...")
+            print(" Saving preprocessed news data...")
             self.news_data.to_csv(f"{self.output_dir}/01_preprocessed_news.csv", index=False)
             print(f"   Saved to: {self.output_dir}/01_preprocessed_news.csv")
             
             return True
             
         except Exception as e:
-            print(f"❌ Error loading news data: {e}")
+            print(f"Error loading news data: {e}")
             return False
     
     def extract_stock_mentions(self):
         """Extract and map stock mentions from news articles"""
-        print("🔍 Extracting stock mentions from news articles...")
+        print("Extracting stock mentions from news articles...")
         
         stock_mentions = []
         
@@ -228,20 +354,20 @@ class EnhancedFinancialNLPPipeline:
         
         # Analysis of stock mentions
         stock_distribution = pd.Series([mention['primary_stock'] for mention in stock_mentions]).value_counts()
-        print(f"📊 Stock mention distribution:")
+        print(f"Stock mention distribution:")
         for stock, count in stock_distribution.head(10).items():
             print(f"   • {stock}: {count} articles ({count/len(self.news_data)*100:.1f}%)")
         
         # Save stock mentions dataset
         stock_mentions_df = pd.DataFrame(stock_mentions)
         stock_mentions_df.to_csv(f"{self.output_dir}/02_stock_mentions.csv", index=False)
-        print(f"💾 Saved stock mentions to: {self.output_dir}/02_stock_mentions.csv")
+        print(f" Saved stock mentions to: {self.output_dir}/02_stock_mentions.csv")
         
         return stock_distribution.index.tolist()  # Return list of mentioned stocks
     
     def analyze_news_sentiment(self):
         """Analyze sentiment using available methods - FULL DATASET"""
-        print("🔍 Analyzing news sentiment for FULL dataset...")
+        print("Analyzing news sentiment for FULL dataset...")
         
         if TRANSFORMERS_AVAILABLE and hasattr(self, 'finbert_model'):
             return self._analyze_with_finbert()
@@ -290,16 +416,16 @@ class EnhancedFinancialNLPPipeline:
         self.news_data['finbert_compound'] = [s['compound'] for s in sentiments]
         
         # Save sentiment analysis dataset
-        print("💾 Saving FinBERT sentiment analysis...")
+        print(" Saving FinBERT sentiment analysis...")
         self.news_data.to_csv(f"{self.output_dir}/03_news_with_finbert_sentiment.csv", index=False)
         print(f"   Saved to: {self.output_dir}/03_news_with_finbert_sentiment.csv")
         
-        print("✅ FinBERT sentiment analysis completed for FULL dataset")
+        print("FinBERT sentiment analysis completed for FULL dataset")
         return True
     
     def _analyze_with_lexicon(self):
         """Analyze sentiment using financial lexicon - FULL DATASET"""
-        print("📊 Using financial lexicon for sentiment analysis (FULL DATASET)...")
+        print("Using financial lexicon for sentiment analysis (FULL DATASET)...")
         
         sentiments = []
         for i, text in enumerate(self.news_data['Combined_Text']):
@@ -343,17 +469,15 @@ class EnhancedFinancialNLPPipeline:
         self.news_data['lexicon_compound'] = [s['compound'] for s in sentiments]
         
         # Save sentiment analysis dataset
-        print("💾 Saving lexicon sentiment analysis...")
+        print(" Saving lexicon sentiment analysis...")
         self.news_data.to_csv(f"{self.output_dir}/03_news_with_lexicon_sentiment.csv", index=False)
         print(f"   Saved to: {self.output_dir}/03_news_with_lexicon_sentiment.csv")
-        
-        print("✅ Lexicon sentiment analysis completed for FULL dataset")
+        print("Lexicon sentiment analysis completed for FULL dataset")
         return True
     
     def extract_semantic_features(self):
         """Extract semantic features using available methods - FULL DATASET"""
         print("🧠 Extracting semantic features for FULL dataset...")
-        
         if TRANSFORMERS_AVAILABLE and hasattr(self, 'roberta_model'):
             return self._extract_with_roberta()
         else:
@@ -405,16 +529,16 @@ class EnhancedFinancialNLPPipeline:
             self.news_data[f'roberta_pca_{i}'] = pca_features[:, i]
         
         # Save semantic features dataset
-        print("💾 Saving RoBERTa semantic features...")
+        print(" Saving RoBERTa semantic features...")
         self.news_data.to_csv(f"{self.output_dir}/04_news_with_roberta_features.csv", index=False)
         print(f"   Saved to: {self.output_dir}/04_news_with_roberta_features.csv")
         
-        print("✅ RoBERTa semantic extraction completed for FULL dataset")
+        print("RoBERTa semantic extraction completed for FULL dataset")
         return True
     
     def _extract_with_tfidf(self):
         """Extract semantic features using TF-IDF - FULL DATASET"""
-        print("📊 Using TF-IDF for semantic feature extraction (FULL DATASET)...")
+        print("Using TF-IDF for semantic feature extraction (FULL DATASET)...")
         
         # TF-IDF vectorization
         tfidf = TfidfVectorizer(
@@ -433,22 +557,22 @@ class EnhancedFinancialNLPPipeline:
             self.news_data[f'tfidf_semantic_{i}'] = semantic_features[:, i]
         
         # Save semantic features dataset
-        print("💾 Saving TF-IDF semantic features...")
+        print(" Saving TF-IDF semantic features...")
         self.news_data.to_csv(f"{self.output_dir}/04_news_with_tfidf_features.csv", index=False)
         print(f"   Saved to: {self.output_dir}/04_news_with_tfidf_features.csv")
         
-        print("✅ TF-IDF semantic extraction completed for FULL dataset")
+        print("TF-IDF semantic extraction completed for FULL dataset")
         return True
     
     def fetch_multi_stock_data(self, stock_symbols=None, start_date='2025-01-01', end_date='2025-09-29'):
         """Fetch OHLCV data for MULTIPLE stocks"""
-        print(f"📊 Fetching OHLCV data for MULTIPLE stocks...")
+        print(f"Fetching OHLCV data for MULTIPLE stocks...")
         
         if stock_symbols is None:
             # Get unique stocks mentioned in news
             stock_symbols = self.news_data['Primary_Stock'].unique().tolist()
         
-        print(f"🎯 Target stocks: {len(stock_symbols)} symbols")
+        print(f"Target stocks: {len(stock_symbols)} symbols")
         for symbol in stock_symbols[:10]:  # Show first 10
             print(f"   • {symbol}")
         if len(stock_symbols) > 10:
@@ -463,7 +587,7 @@ class EnhancedFinancialNLPPipeline:
                 stock_data = yf.download(symbol, start=start_date, end=end_date, progress=False)
                 
                 if len(stock_data) == 0:
-                    print(f"      ⚠️ No data for {symbol}")
+                    print(f"      Warning: No data for {symbol}")
                     failed_downloads.append(symbol)
                     continue
                 
@@ -482,15 +606,15 @@ class EnhancedFinancialNLPPipeline:
                 
                 self.stock_data_dict[symbol] = stock_data
                 successful_downloads += 1
-                print(f"      ✅ {len(stock_data)} trading days")
+                print(f"      {len(stock_data)} trading days")
                 
             except Exception as e:
-                print(f"      ❌ Error downloading {symbol}: {e}")
+                print(f"      Error downloading {symbol}: {e}")
                 failed_downloads.append(symbol)
         
-        print(f"\n📊 Multi-stock download summary:")
-        print(f"   ✅ Successful: {successful_downloads} stocks")
-        print(f"   ❌ Failed: {len(failed_downloads)} stocks")
+        print(f"\nMulti-stock download summary:")
+        print(f"   Successful: {successful_downloads} stocks")
+        print(f"   Failed: {len(failed_downloads)} stocks")
         
         if failed_downloads:
             print(f"   Failed stocks: {failed_downloads[:5]}{'...' if len(failed_downloads) > 5 else ''}")
@@ -500,7 +624,7 @@ class EnhancedFinancialNLPPipeline:
             combined_stock_data = pd.concat(self.stock_data_dict.values(), ignore_index=True)
             
             # Save multi-stock dataset
-            print("💾 Saving multi-stock OHLCV data...")
+            print(" Saving multi-stock OHLCV data...")
             combined_stock_data.to_csv(f"{self.output_dir}/05_multi_stock_ohlcv_data.csv", index=False)
             print(f"   Saved to: {self.output_dir}/05_multi_stock_ohlcv_data.csv")
             
@@ -520,10 +644,10 @@ class EnhancedFinancialNLPPipeline:
             stock_summary_df.to_csv(f"{self.output_dir}/05_stock_data_summary.csv", index=False)
             print(f"   Stock summary saved to: {self.output_dir}/05_stock_data_summary.csv")
             
-            print("✅ Multi-stock data processing completed")
+            print("Multi-stock data processing completed")
             return successful_downloads > 0
         else:
-            print("❌ No stock data successfully downloaded")
+            print("No stock data successfully downloaded")
             return False
     
     def _calculate_technical_indicators(self, df):
@@ -591,10 +715,10 @@ class EnhancedFinancialNLPPipeline:
     
     def integrate_news_and_stocks(self):
         """Integrate news with corresponding stock data"""
-        print("🔗 Integrating news with multi-stock data...")
+        print("Integrating news with multi-stock data...")
         
         if self.news_data is None or not self.stock_data_dict:
-            print("❌ Missing news or stock data")
+            print("Missing news or stock data")
             return False
         
         integrated_records = []
@@ -637,7 +761,7 @@ class EnhancedFinancialNLPPipeline:
         if integrated_records:
             self.integrated_data = pd.DataFrame(integrated_records)
             
-            print(f"✅ Integration results:")
+            print(f"Integration results:")
             print(f"   • Successful matches: {successful_matches}")
             print(f"   • Failed matches: {failed_matches}")
             print(f"   • Success rate: {successful_matches/(successful_matches+failed_matches)*100:.1f}%")
@@ -650,13 +774,13 @@ class EnhancedFinancialNLPPipeline:
                 print(f"     - {stock}: {count} articles")
             
             # Save integrated dataset
-            print("💾 Saving integrated dataset...")
+            print(" Saving integrated dataset...")
             self.integrated_data.to_csv(f"{self.output_dir}/06_integrated_news_stock_data.csv", index=False)
             print(f"   Saved to: {self.output_dir}/06_integrated_news_stock_data.csv")
             
             return True
         else:
-            print("❌ No successful integrations")
+            print("No successful integrations")
             return False
     
     def prepare_features(self):
@@ -664,7 +788,7 @@ class EnhancedFinancialNLPPipeline:
         print("🔧 Preparing features for modeling...")
         
         if self.integrated_data is None:
-            print("❌ No integrated data available")
+            print("No integrated data available")
             return None, None
         
         # Identify feature columns
@@ -685,8 +809,8 @@ class EnhancedFinancialNLPPipeline:
         numeric_cols = X.select_dtypes(include=[np.number]).columns
         X = X[numeric_cols]
         
-        print(f"✅ Prepared {X.shape[1]} features from {len(X)} samples")
-        print(f"📊 Feature categories:")
+        print(f"Prepared {X.shape[1]} features from {len(X)} samples")
+        print(f"Feature categories:")
         
         # Categorize features
         sentiment_features = [col for col in X.columns if any(x in col for x in ['sentiment', 'positive', 'negative', 'compound'])]
@@ -702,7 +826,7 @@ class EnhancedFinancialNLPPipeline:
         print(f"   • Trading signals: {len(signal_features)}")
         
         # Save feature matrix
-        print("💾 Saving feature matrix...")
+        print(" Saving feature matrix...")
         feature_df = pd.concat([X, y], axis=1)
         feature_df.to_csv(f"{self.output_dir}/07_final_feature_matrix.csv", index=False)
         print(f"   Saved to: {self.output_dir}/07_final_feature_matrix.csv")
@@ -711,7 +835,7 @@ class EnhancedFinancialNLPPipeline:
     
     def train_ensemble_model(self, X, y):
         """Train ensemble model with multiple algorithms"""
-        print("🚀 Training ensemble model on FULL dataset...")
+        print("Training ensemble model on FULL dataset...")
         
         # Split data
         X_train, X_test, y_train, y_test = train_test_split(
@@ -803,7 +927,7 @@ class EnhancedFinancialNLPPipeline:
             print(f"   Ensemble Accuracy: {ensemble_accuracy:.4f}")
         
         # Save model results
-        print("💾 Saving model training results...")
+        print(" Saving model training results...")
         model_results = []
         for name, result in results.items():
             if 'accuracy' in result:
@@ -835,12 +959,12 @@ class EnhancedFinancialNLPPipeline:
         best_model = max(model_names, key=lambda x: results[x]['accuracy'])
         best_accuracy = results[best_model]['accuracy']
         
-        print(f"\n🚀 BEST PERFORMING MODEL: {best_model}")
-        print(f"   📊 Accuracy: {best_accuracy:.4f}")
-        print(f"   📈 Improvement: {(best_accuracy/0.5152 - 1)*100:+.1f}% over baseline")
+        print(f"\nBEST PERFORMING MODEL: {best_model}")
+        print(f"   Accuracy: {best_accuracy:.4f}")
+        print(f"   Improvement: {(best_accuracy/0.5152 - 1)*100:+.1f}% over baseline")
         
         # Data processing summary
-        print(f"\n📊 FULL DATASET PROCESSING SUMMARY:")
+        print(f"\nFULL DATASET PROCESSING SUMMARY:")
         if self.news_data is not None:
             print(f"   • Total news articles: {len(self.news_data):,} (NO SAMPLING)")
             print(f"   • Unique stocks mentioned: {len(self.news_data['Primary_Stock'].unique())}")
@@ -857,7 +981,7 @@ class EnhancedFinancialNLPPipeline:
             print(f"   • Integration success rate: {len(self.integrated_data)/len(self.news_data)*100:.1f}%")
         
         # Multi-stock analysis
-        print(f"\n📈 MULTI-STOCK ANALYSIS:")
+        print(f"\nMULTI-STOCK ANALYSIS:")
         if self.integrated_data is not None:
             stock_performance = {}
             for stock in self.integrated_data['Primary_Stock'].unique():
@@ -873,12 +997,12 @@ class EnhancedFinancialNLPPipeline:
             top_stocks = sorted(stock_performance.items(), 
                               key=lambda x: x[1]['articles'], reverse=True)[:5]
             
-            print(f"   📊 Top 5 stocks by news coverage:")
+            print(f"   Top 5 stocks by news coverage:")
             for stock, data in top_stocks:
-                print(f"      • {stock}: {data['articles']} articles, {data['avg_next_day_up']:.1%} up days")
+                print(f" {stock}: {data['articles']} articles, {data['avg_next_day_up']:.1%} up days")
         
         # Intermediate datasets created
-        print(f"\n💾 INTERMEDIATE DATASETS SAVED:")
+        print(f"\n INTERMEDIATE DATASETS SAVED:")
         dataset_files = [
             "01_preprocessed_news.csv",
             "02_stock_mentions.csv", 
@@ -895,22 +1019,22 @@ class EnhancedFinancialNLPPipeline:
             filepath = f"{self.output_dir}/{filename}"
             if os.path.exists(filepath):
                 size_mb = os.path.getsize(filepath) / (1024*1024)
-                print(f"   ✅ {filename} ({size_mb:.1f} MB)")
+                print(f"   {filename} ({size_mb:.1f} MB)")
         
-        print(f"\n🔍 VERIFICATION INSTRUCTIONS:")
+        print(f"\nVERIFICATION INSTRUCTIONS:")
         print(f"   📁 Check folder: '{self.output_dir}/'")
-        print(f"   📊 Load any CSV file to inspect intermediate results")
-        print(f"   🔍 Verify stock-news matching in '06_integrated_news_stock_data.csv'")
-        print(f"   📈 Check multi-stock data in '05_multi_stock_ohlcv_data.csv'")
-        print(f"   🎯 Validate feature engineering in '07_final_feature_matrix.csv'")
+        print(f"   Load any CSV file to inspect intermediate results")
+        print(f"   Verify stock-news matching in '06_integrated_news_stock_data.csv'")
+        print(f"   Check multi-stock data in '05_multi_stock_ohlcv_data.csv'")
+        print(f"   Validate feature engineering in '07_final_feature_matrix.csv'")
         
         print("="*80)
     
     def run_enhanced_pipeline(self, news_filepath):
         """Run the enhanced pipeline with full dataset and multi-stock support"""
-        print("🚀 STARTING ENHANCED FINANCIAL NLP PIPELINE")
+        print("STARTING ENHANCED FINANCIAL NLP PIPELINE")
         print("="*60)
-        print("🎯 KEY ENHANCEMENTS:")
+        print("KEY ENHANCEMENTS:")
         print("   • FULL dataset processing (no sampling)")
         print("   • Multi-stock OHLCV integration")  
         print("   • Intelligent stock-news matching")
@@ -943,7 +1067,7 @@ class EnhancedFinancialNLPPipeline:
         # Step 7: Prepare features and train model
         X, y = self.prepare_features()
         if X is None:
-            print("❌ Feature preparation failed")
+            print("Feature preparation failed")
             return False
         
         # Step 8: Train ensemble model
@@ -953,7 +1077,7 @@ class EnhancedFinancialNLPPipeline:
         self.generate_comprehensive_report(results)
         
         print(f"\n🎉 ENHANCED PIPELINE COMPLETED SUCCESSFULLY!")
-        print(f"📊 Check '{self.output_dir}/' folder for all intermediate datasets")
+        print(f"Check '{self.output_dir}/' folder for all intermediate datasets")
         return True
 
 def main():
@@ -968,11 +1092,11 @@ def main():
     success = pipeline.run_enhanced_pipeline(news_file)
     
     if success:
-        print(f"\n✅ SUCCESS! Enhanced pipeline executed with FULL dataset!")
+        print(f"\nSUCCESS! Enhanced pipeline executed with FULL dataset!")
         print(f"📁 All intermediate datasets saved in: intermediate_datasets/")
-        print(f"🔍 You can now cross-check all processing steps!")
+        print(f"You can now cross-check all processing steps!")
     else:
-        print(f"\n❌ Enhanced pipeline execution failed. Check error messages above.")
+        print(f"\nEnhanced pipeline execution failed. Check error messages above.")
 
 if __name__ == "__main__":
     main()

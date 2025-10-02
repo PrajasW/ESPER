@@ -176,17 +176,5 @@ print(results[['Model', 'Accuracy', 'AUC']])
 | Gradient Boosting | 94.6% | 0.990 | 94.3% ± 1.1% | Most Consistent |
 | Neural Network | 75.4% | 0.832 | 70.8% ± 2.6% | Deep Learning |
 
-## 🛠️ Dependencies
-
-### **Core Requirements:**
-- pandas, numpy (Data processing)
-- scikit-learn (Machine Learning)  
-- yfinance (Stock data)
-- matplotlib, seaborn (Visualization)
-
-### **Advanced Requirements:**
-- transformers (FinBERT, RoBERTa)
-- torch (Deep Learning)
-- Additional NLP libraries
 
 **Perfect for academic projects, research, or live trading systems!** 🚀

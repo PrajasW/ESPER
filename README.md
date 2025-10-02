@@ -1,4 +1,4 @@
-# Financial NLP Stock Prediction - PRODUCTION READY
+# ESPER : Predicting Stocks from News
 
 ## Project Overview
 
